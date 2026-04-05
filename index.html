@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>KOSTRAD - Komando Cadangan Strategis Angkatan Darat | TNI AD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .army-gradient { background: linear-gradient(135deg, #0f2b0f 0%, #1e3a1e 100%); }
+        .gold-text { color: #d4af37; }
+        .gold-bg { background-color: #d4af37; }
+        .card-hover { transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 30px -12px rgba(0,0,0,0.3); }
+        .section-padding { padding: 100px 24px; }
+        .timeline-item { transition: all 0.3s ease; }
+        .timeline-item:hover { transform: scale(1.02); background: rgba(212, 175, 55, 0.1); border-left-color: #d4af37; }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, #d4af37, #ffd966); width: 0%; z-index: 9999; transition: width 0.1s; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);} }
+        .flip-card { background-color: transparent; perspective: 1000px; }
+        .flip-card-inner { position: relative; width: 100%; height: 280px; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; border-radius: 1rem; }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 1rem; padding: 1.5rem; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .flip-front { background: #1e2a1e; color: white; border: 1px solid #d4af37; }
+        .flip-back { background: #d4af37; color: #0f2b0f; transform: rotateY(180deg); font-weight: bold; }
+        @media (max-width: 768px) { .section-padding { padding: 60px 20px; } .flip-card-inner { height: 240px; } }
+        .military-font { font-family: 'Courier New', monospace; letter-spacing: 0.5px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Navigation -->
+<nav class="fixed w-full z-50 bg-[#0f2b0f]/95 backdrop-blur-md text-white shadow-xl transition-all duration-300" id="navbar">
+    <div class="container mx-auto px-5 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 gold-bg rounded-full flex items-center justify-center shadow-lg">
+                <i class="fas fa-shield-halved text-[#0f2b0f] text-xl"></i>
+            </div>
+            <span class="font-extrabold text-xl tracking-tighter">KOSTRAD</span>
+        </div>
+        <div class="hidden md:flex space-x-7 text-sm font-semibold uppercase tracking-wider">
+            <a href="#home" class="nav-link hover:text-[#d4af37] transition duration-300">Beranda</a>
+            <a href="#sejarah" class="nav-link hover:text-[#d4af37] transition">Sejarah</a>
+            <a href="#tugas" class="nav-link hover:text-[#d4af37] transition">Tugas</a>
+            <a href="#struktur" class="nav-link hover:text-[#d4af37] transition">Struktur</a>
+            <a href="#divisi" class="nav-link hover:text-[#d4af37] transition">Satuan</a>
+            <a href="#prestasi" class="nav-link hover:text-[#d4af37] transition">Prestasi</a>
+        </div>
+        <button class="md:hidden text-2xl focus:outline-none" id="menuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="fixed inset-0 bg-[#0a1a0a] z-40 hidden flex-col items-center justify-center space-y-8 text-white text-2xl backdrop-blur-lg">
+    <a href="#home" class="close-menu">Beranda</a>
+    <a href="#sejarah" class="close-menu">Sejarah</a>
+    <a href="#tugas" class="close-menu">Tugas</a>
+    <a href="#struktur" class="close-menu">Struktur</a>
+    <a href="#divisi" class="close-menu">Satuan</a>
+    <a href="#prestasi" class="close-menu">Prestasi</a>
+    <button class="absolute top-6 right-6 text-3xl" id="closeMenuBtn"><i class="fas fa-times"></i></button>
+</div>
+
+<!-- Hero Section -->
+<section id="home" class="relative h-screen flex items-center justify-center text-center text-white">
+    <div class="absolute inset-0 z-0">
+        <div class="w-full h-full bg-cover bg-center bg-fixed" style="background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.7)), url('https://images.pexels.com/photos/5863012/indonesian-military-soldiers-using-guns.jpg?auto=compress&cs=tinysrgb&w=1600'); background-size: cover; background-position: center 30%;"></div>
+    </div>
+    <div class="relative z-10 px-4 max-w-5xl" data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="gold-text font-bold tracking-widest mb-4 text-sm md:text-base">KOMANDO CADANGAN STRATEGIS ANGKATAN DARAT</h2>
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight drop-shadow-lg">YUDHA NIRBAYA BHAKTI</h1>
+        <p class="text-lg md:text-xl mb-8 text-gray-200 leading-relaxed max-w-3xl mx-auto">
+            Pasukan Elit Kebanggaan Bangsa, Siap Mengabdi dan Berjuang di Garis Terdepan Demi Kedaulatan NKRI.
+        </p>
+        <div class="flex flex-col md:flex-row justify-center gap-5">
+            <a href="#sejarah" class="gold-bg text-[#0f2b0f] px-8 py-3 rounded-full font-bold uppercase tracking-wider hover:bg-white transition shadow-lg">Jelajahi Sejarah</a>
+            <a href="#divisi" class="border-2 border-white px-8 py-3 rounded-full font-bold uppercase tracking-wider hover:bg-white hover:text-black transition">Satuan Strategis</a>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-white/70"></i>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Counters -->
+<section class="bg-white py-16 border-b border-gray-200">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div data-aos="zoom-in" data-aos-delay="100"><div class="text-4xl md:text-5xl font-black gold-text counter" data-target="1961">0</div><p class="text-gray-700 font-semibold mt-2">Tahun Berdiri</p></div>
+            <div data-aos="zoom-in" data-aos-delay="200"><div class="text-4xl md:text-5xl font-black gold-text counter" data-target="34">0</div><p class="text-gray-700 font-semibold mt-2">Batalyon Tempur</p></div>
+            <div data-aos="zoom-in" data-aos-delay="300"><div class="text-4xl md:text-5xl font-black gold-text counter" data-target="27">0</div><p class="text-gray-700 font-semibold mt-2">Misi Perdamaian PBB</p></div>
+            <div data-aos="zoom-in" data-aos-delay="400"><div class="text-4xl md:text-5xl font-black gold-text counter" data-target="35000">0</div><p class="text-gray-700 font-semibold mt-2">Personel Elit</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Sejarah -->
+<section id="sejarah" class="section-padding container mx-auto">
+    <div class="flex flex-col lg:flex-row gap-12 items-start">
+        <div class="lg:w-full" data-aos="fade-right">
+            <h2 class="text-4xl font-bold mb-6 border-l-8 border-[#1e3a1e] pl-4">Perjalanan Panjang <span class="gold-text">KOSTRAD</span></h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed">
+                <p>Gagasan dibentuknya Kostrad tercetus dari Kasad <strong>Jenderal TNI A.H. Nasution</strong> pada tahun 1960. Tanggal 6 Maret 1961 ditetapkan sebagai hari lahirnya Cadangan Umum Angkatan Darat (Caduad).</p>
+                <p><strong>Mayjen TNI Soeharto</strong> ditunjuk menjadi Panglima pertama. Pada 15 Agustus 1963, Caduad dilebur menjadi Komando Tjadangan Strategis Angkatan Darat (Kostrad).</p>
+                <p>Sebagai kesatuan paling muda saat itu, Kostrad merupakan inti kekuatan Komando Mandala dalam Operasi Trikora. Sejak era Orde Baru, Kostrad terlibat dalam berbagai operasi krusial seperti Operasi Seroja, Operasi Trisula, hingga misi perdamaian internasional Garuda.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tugas & Fungsi -->
+<section id="tugas" class="army-gradient text-white section-padding">
+    <div class="container mx-auto px-4 text-center">
+        <div data-aos="fade-up"><h2 class="text-4xl font-bold mb-4">Fungsi & Tugas Pokok</h2><div class="w-24 h-1 gold-bg mx-auto mb-12"></div></div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm card-hover" data-aos="flip-left"><i class="fas fa-chess-knight text-5xl mb-5 gold-text"></i><h3 class="text-2xl font-bold mb-3">Strategis</h3><p>Operasi pertahanan tingkat strategis sesuai kebijakan Panglima TNI.</p></div>
+            <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm card-hover" data-aos="flip-left" data-aos-delay="100"><i class="fas fa-crosshairs text-5xl mb-5 gold-text"></i><h3 class="text-2xl font-bold mb-3">Operasional</h3><p>Kesiapan tempur seluruh jajaran, siaga 24 jam di seluruh Indonesia.</p></div>
+            <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm card-hover" data-aos="flip-left" data-aos-delay="200"><i class="fas fa-cogs text-5xl mb-5 gold-text"></i><h3 class="text-2xl font-bold mb-3">Pembinaan</h3><p>Intelijen, logistik, teritorial, dan modernisasi alutsista.</p></div>
+            <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm card-hover" data-aos="flip-left" data-aos-delay="300"><i class="fas fa-user-shield text-5xl mb-5 gold-text"></i><h3 class="text-2xl font-bold mb-3">Kualifikasi Cakra</h3><p>Standardisasi tempur tertinggi untuk seluruh prajurit Kostrad.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Struktur Organisasi -->
+<section id="struktur" class="section-padding bg-gray-100">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-12 uppercase tracking-tight" data-aos="fade-down">Struktur Komando</h2>
+        <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <!-- KASAD & Wakasad -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition" data-aos="fade-up">
+                <h3 class="text-xl font-bold mb-4 flex items-center"><i class="fas fa-star gold-text mr-2"></i> Kepemimpinan TNI AD</h3>
+                <ul class="space-y-3">
+                    <li class="flex justify-between border-b pb-1"><span>Kepala Staf Angkatan Darat (KASAD)</span><span class="font-bold">Bapak Hameer</span></li>
+                    <li class="flex justify-between"><span>Wakil Kepala Staf Angkatan Darat (WAKASAD)</span><span class="font-bold">Bapak Ferrnothing</span></li>
+                </ul>
+            </div>
+            <!-- Eselon Pimpinan Kostrad -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="100">
+                <h3 class="text-xl font-bold mb-4 flex items-center"><i class="fas fa-shield-halved gold-text mr-2"></i> Pimpinan Kostrad</h3>
+                <ul class="space-y-3">
+                    <li class="flex justify-between border-b pb-1"><span>Pangkostrad</span><span class="font-bold">Kz Edogawa</span></li>
+                    <li class="flex justify-between border-b pb-1"><span>Kaskostrad</span><span class="font-bold">Kosong</span></li>
+                    <li class="flex justify-between"><span>Irkostrad</span><span class="font-bold">kqzex233</span></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- PEJABAT KOMANDO UTAMA (sesuai permintaan) -->
+        <div class="mt-12 max-w-5xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+            <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-[#d4af37]">
+                <h3 class="text-xl font-bold mb-4 flex items-center"><i class="fas fa-users gold-text mr-2"></i> Pejabat Komando Utama</h3>
+                <div class="grid md:grid-cols-2 gap-4 military-font text-sm">
+                    <!-- Entri 1 -->
+                    <div class="bg-gray-50 p-3 rounded-lg border-l-4 border-[#d4af37]">
+                        <div class="font-bold text-[#1e3a1e]">𝐏𝐋𝐓 𝐃𝐀𝐍𝐏𝐔𝐒𝐋𝐀𝐓𝐏𝐔𝐑/𝐊𝐎𝐒</div>
+                        <div class="font-semibold">𝐏𝐄𝐌𝐁𝐀𝐍𝐓𝐔 𝐋𝐄𝐓𝐍𝐀𝐍 𝐒𝐀𝐓𝐔 𝐈𝐍𝐅 𝐁𝐀𝐍𝐆𝐀𝐋𝐄𝐊𝟏𝟎</div>
+                    </div>
+                    <!-- Entri 2 -->
+                    <div class="bg-gray-50 p-3 rounded-lg border-l-4 border-[#d4af37]">
+                        <div class="font-bold text-[#1e3a1e]">𝐏𝐋𝐓 𝐃𝐀𝐍𝐘𝐎𝐍𝐈𝐅 𝟑𝟐𝟖</div>
+                        <div class="font-semibold">𝐋𝐄𝐓𝐍𝐀𝐍 𝐒𝐀𝐓𝐔 𝐈𝐍𝐅 <br> 𝐋𝐄𝐀𝐍𝐎𝐙𝐓</div>
+                    </div>
+                    <!-- Entri 3 -->
+                    <div class="bg-gray-50 p-3 rounded-lg border-l-4 border-[#d4af37]">
+                        <div class="font-bold text-[#1e3a1e]">𝐏𝐋𝐇 𝐃𝐀𝐍𝐘𝐎𝐍𝐊𝐀𝐕 𝟖</div>
+                        <div class="font-semibold">𝐒𝐄𝐑𝐒𝐀𝐍 𝐒𝐀𝐓𝐔 𝐊𝐀𝐕 <br> 𝐅𝐔𝐁𝐔𝐑𝐆𝐄𝐑𝐑</div>
+                    </div>
+                    <!-- Entri 4 -->
+                    <div class="bg-gray-50 p-3 rounded-lg border-l-4 border-[#d4af37]">
+                        <div class="font-bold text-[#1e3a1e]">𝐏𝐋𝐓 𝐃𝐀𝐍𝐋𝐀𝐓𝐉𝐔𝐑𝐊𝐀𝐕</div>
+                        <div class="font-semibold">𝐋𝐄𝐓𝐍𝐀𝐍 𝐃𝐔𝐀 𝐊𝐀𝐕 <br> 𝐒𝐊𝐘𝐙𝐎𝐉𝐃</div>
+                    </div>
+                    <!-- Entri 5 -->
+                    <div class="bg-gray-50 p-3 rounded-lg border-l-4 border-[#d4af37]">
+                        <div class="font-bold text-[#1e3a1e]">𝐏𝐋𝐓 𝐃𝐈𝐑𝐇𝐔𝐀𝐋</div>
+                        <div class="font-semibold">𝐌𝐀𝐘𝐎𝐑 𝐊𝐀𝐕 <br> 𝐋𝐀𝐁𝐑𝐀𝐃𝐎𝐑</div>
+                    </div>
+                    <!-- Entri 6 -->
+                    <div class="bg-gray-50 p-3 rounded-lg border-l-4 border-[#d4af37]">
+                        <div class="font-bold text-[#1e3a1e]">𝐏𝐋𝐇 𝐃𝐀𝐍𝐔𝐍𝐈𝐓 𝟐</div>
+                        <div class="font-semibold">𝐊𝐎𝐏𝐑𝐀𝐋 𝐊𝐄𝐏𝐀𝐋𝐀 𝐈𝐍𝐅 <br> 𝐀𝐘𝐍𝐎𝐑𝐄𝐃</div>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-4 text-center italic">* Pejabat sementara di lingkungan satuan jajaran Kostrad</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Divisi Satuan -->
+<section id="divisi" class="section-padding container mx-auto">
+    <div class="text-center mb-12" data-aos="fade-up"><h2 class="text-4xl font-bold mb-3">Divisi & Satuan Tempur</h2><p class="text-gray-600">Tiga Pilar Kekuatan Darat yang Tangguh</p></div>
+    <div class="flex justify-center gap-4 mb-8 flex-wrap">
+        <button onclick="showDivision('div1')" class="tab-btn active bg-[#1e3a1e] text-white px-7 py-2 rounded-full font-bold shadow-md">Divisi 1 Kostrad</button>
+        <button onclick="showDivision('div2')" class="tab-btn bg-gray-200 text-gray-800 px-7 py-2 rounded-full font-bold">Divisi 2 Kostrad</button>
+        <button onclick="showDivision('div3')" class="tab-btn bg-gray-200 text-gray-800 px-7 py-2 rounded-full font-bold">Divisi 3 Kostrad</button>
+    </div>
+    <div id="div1" class="tab-content active"><div class="bg-white rounded-2xl shadow-xl overflow-hidden"><div class="p-6 army-gradient text-white"><h3 class="text-2xl font-bold">Divisi Infanteri 1/Kostrad (Cilodong)</h3><p>Panglima: Mayjen TNI Novi Rubadi Sugito</p></div><div class="p-6 grid md:grid-cols-3 gap-6"><div><h4 class="font-bold gold-text">Brigade Infanteri</h4><ul class="text-sm"><li>Brigif 17/Sakti Budi Bhakti</li><li>Brigif 13/Galuh Rahayu</li></ul></div><div><h4 class="font-bold gold-text">Batalyon Kavaleri</h4><ul><li>Yonkav 1/Badak Ceta Cakti</li></ul></div><div><h4 class="font-bold gold-text">Satuan Bantuan</h4><ul><li>Yonzipur 9, Yonkes 1</li></ul></div></div></div></div>
+    <div id="div2" class="tab-content"><div class="bg-white rounded-2xl shadow-xl overflow-hidden"><div class="p-6 army-gradient text-white"><h3 class="text-2xl font-bold">Divisi Infanteri 2/Kostrad (Singosari)</h3><p>Panglima: Mayjen TNI Susilo</p></div><div class="p-6 grid md:grid-cols-3 gap-6"><div><h4 class="font-bold gold-text">Brigade</h4><ul><li>Brigif 18/Sarvatra Eva Yudha</li><li>Brigif 9/Dharaka Yudha</li></ul></div><div><h4 class="font-bold gold-text">Armed & Kavaleri</h4><ul><li>Menarmed 2, Yonkav 8</li></ul></div><div><h4 class="font-bold gold-text">Pendukung</h4><ul><li>Yonzipur 10, Yonbekang 2</li></ul></div></div></div></div>
+    <div id="div3" class="tab-content"><div class="bg-white rounded-2xl shadow-xl overflow-hidden"><div class="p-6 army-gradient text-white"><h3 class="text-2xl font-bold">Divisi Infanteri 3/Kostrad (Gowa)</h3><p>Panglima: Mayjen TNI Bagus Suryadi Tayo</p></div><div class="p-6 grid md:grid-cols-3 gap-6"><div><h4 class="font-bold gold-text">Brigif</h4><ul><li>Brigif 3/Tri Budi Sakti</li><li>Brigif 20/Ima Jaya Keramo</li></ul></div><div><h4 class="font-bold gold-text">Artileri</h4><ul><li>Yonarmed 6, Yonarhanud 16</li></ul></div><div><h4 class="font-bold gold-text">Satuan Khusus</h4><ul><li>Kikav 14, Denpom 3</li></ul></div></div></div></div>
+</section>
+
+<!-- Prestasi & Alutsista -->
+<section id="prestasi" class="section-padding bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-4xl font-bold mb-3 gold-text">Prestasi & Alutsista Unggulan</h2>
+            <p class="text-gray-300">Kebanggaan TNI AD yang Mendunia</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="flip-card" data-aos="flip-right"><div class="flip-card-inner"><div class="flip-front"><i class="fas fa-tank fa-4x mb-4 gold-text"></i><h3 class="text-xl font-bold">Leopard 2RI</h3><p>Main Battle Tank</p></div><div class="flip-back"><i class="fas fa-bullseye text-3xl mb-2"></i><p>Kendaraan tempur utama dengan proteksi canggih, andal di segala medan.</p></div></div></div>
+            <div class="flip-card" data-aos="flip-right" data-aos-delay="150"><div class="flip-card-inner"><div class="flip-front"><i class="fas fa-helicopter fa-4x mb-4 gold-text"></i><h3>Apache AH-64E</h3><p>Helikopter Serbu</p></div><div class="flip-back"><i class="fas fa-feather-alt"></i><p>Helikopter tempur tercanggih, mampu menghancurkan target darat dengan presisi.</p></div></div></div>
+            <div class="flip-card" data-aos="flip-right" data-aos-delay="300"><div class="flip-card-inner"><div class="flip-front"><i class="fas fa-rocket fa-4x mb-4 gold-text"></i><h3>Astros II</h3><p>MLRS</p></div><div class="flip-back"><i class="fas fa-bomb"></i><p>Sistem roket artileri jarak jauh dengan daya hancur masif.</p></div></div></div>
+        </div>
+        <div class="mt-16 text-center" data-aos="zoom-in-up">
+            <p class="text-lg gold-text font-semibold">✨ 23 Misi Perdamaian PBB ✨ Satuan Terbaik TNI AD ✨</p>
+        </div>
+    </div>
+</section>
+
+<!-- Brevet Cakra -->
+<section class="bg-white py-20">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-1/2 text-center md:text-left" data-aos="fade-right">
+            <div class="inline-block gold-bg text-black rounded-full px-4 py-1 text-sm font-bold mb-3">Kualifikasi Tertinggi</div>
+            <h2 class="text-4xl font-extrabold text-gray-900">Brevet <span class="gold-text">Cakra</span> Kostrad</h2>
+            <p class="text-gray-600 mt-4 leading-relaxed">Setiap prajurit Kostrad harus melewati Latihan Standardisasi Cakra selama 3 bulan. Ujian fisik, navigasi darat, tembak tajam, dan survival di medan berat.</p>
+            <div class="mt-6 flex gap-3 justify-center md:justify-start"><div class="bg-gray-100 p-3 rounded-lg text-center"><span class="font-black text-2xl gold-text">3</span><br>Bulan</div><div class="bg-gray-100 p-3 rounded-lg text-center"><span class="font-black text-2xl gold-text">7</span><br>Tahap Uji</div><div class="bg-gray-100 p-3 rounded-lg text-center"><span class="font-black text-2xl gold-text">100%</span><br>Kesiapan</div></div>
+        </div>
+        <div class="md:w-1/2" data-aos="fade-left">
+            <div class="relative bg-gray-900 rounded-2xl overflow-hidden shadow-2xl"><div class="p-8 text-white"><i class="fas fa-quote-left text-4xl gold-text opacity-50 mb-3"></i><p class="text-xl italic">"Cakra adalah jiwa, pantang mundur, pantang menyerah, kesatria sejati tanah air."</p><p class="mt-4 font-bold gold-text">— Pangkostrad Kz Edogawa</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Back to Top -->
+<button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-[#1e3a1e] text-white shadow-lg hidden items-center justify-center z-50 back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- Footer -->
+<footer class="bg-[#071207] text-gray-400 py-10">
+    <div class="container mx-auto px-4 text-center">
+        <div class="flex justify-center space-x-6 mb-6 text-xl">
+            <a href="#" class="hover:text-[#d4af37]"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-[#d4af37]"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="hover:text-[#d4af37]"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p class="text-sm">Markas Besar Kostrad: Jl. Medan Merdeka Timur No.3, Jakarta Pusat</p>
+        <p class="text-xs mt-3">© 2025 KOSTRAD - Komando Cadangan Strategis Angkatan Darat. Seluruh hak cipta.</p>
+    </div>
+</footer>
+
+<script>
+    AOS.init({ duration: 800, once: true, offset: 80 });
+    function showDivision(id) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.remove('bg-[#1e3a1e]', 'text-white'); btn.classList.add('bg-gray-200', 'text-gray-800'); });
+        event.currentTarget.classList.add('bg-[#1e3a1e]', 'text-white');
+    }
+    // Counter
+    const counters = document.querySelectorAll('.counter');
+    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if(entry.isIntersecting){ const el = entry.target; const target = parseInt(el.getAttribute('data-target')); let current = 0; const increment = target / 50; const update = () => { current += increment; if(current < target){ el.innerText = Math.ceil(current).toLocaleString(); requestAnimationFrame(update); } else { el.innerText = target.toLocaleString(); } }; update(); observer.unobserve(el); } }); }, { threshold: 0.5 });
+    counters.forEach(c => observer.observe(c));
+    // Progress bar
+    window.addEventListener('scroll', () => { const winScroll = document.documentElement.scrollTop; const height = document.documentElement.scrollHeight - window.innerHeight; const scrolled = (winScroll / height) * 100; document.getElementById('progressBar').style.width = scrolled + "%"; const backBtn = document.getElementById('backToTop'); if (window.scrollY > 600) backBtn.classList.add('flex'); else backBtn.classList.remove('flex'); const nav = document.getElementById('navbar'); if (window.scrollY > 80) nav.classList.add('bg-[#0a1a0a]', 'shadow-2xl'); else nav.classList.remove('bg-[#0a1a0a]'); });
+    document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn'); const mobileMenu = document.getElementById('mobileMenu'); const closeMenuBtn = document.getElementById('closeMenuBtn'); const closeLinks = document.querySelectorAll('.close-menu');
+    function toggleMenu(show) { mobileMenu.classList.toggle('hidden', !show); mobileMenu.classList.toggle('flex', show); }
+    menuBtn.onclick = () => toggleMenu(true); closeMenuBtn.onclick = () => toggleMenu(false); closeLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { const targetId = this.getAttribute('href'); if (targetId === "#" || targetId === "") return; const target = document.querySelector(targetId); if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); toggleMenu(false); } }); });
+    // Floating fact
+    const factDiv = document.createElement('div'); factDiv.className = "fixed bottom-24 right-8 z-40 hidden md:block"; factDiv.innerHTML = `<div class="bg-black/80 backdrop-blur text-white p-3 rounded-xl shadow-xl max-w-xs text-xs cursor-pointer" id="factBox"><i class="fas fa-lightbulb gold-text mr-2"></i> <span id="randomFact">Klik untuk fakta Kostrad</span></div>`; document.body.appendChild(factDiv); const facts = ["Kostrad dijuluki 'Pasukan Hantu' karena mobilitas tinggi.", "Divisi 1 Kostrad memiliki batalyon penerjun pertama.", "Latihan Cakra meliputi rawa, gunung, dan laut.", "Prajurit Kostrad wajib bisa menembak dengan mata tertutup.", "Kostrad mengirimkan kontingen Garuda ke 15 negara.", "Moto Yudha Nirbaya Bhakti berarti berani, tak terkalahkan, dan mengabdi."]; const factSpan = document.getElementById('randomFact'); document.getElementById('factBox').onclick = () => { factSpan.innerText = facts[Math.floor(Math.random() * facts.length)]; }; factSpan.innerText = "✨ Fakta menarik Kostrad ✨";
+</script>
+</body>
+</html>
